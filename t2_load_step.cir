@@ -1,0 +1,15 @@
+* T2 load step: high-performance 650 uA -> power-down 2.6 uA -> 650 uA (seconds-long window: light-load recovery is slow)
+C5 OUT1 0 .01u V=50 Rser=0.1 Lser=5n
+C6 IN1 0 1u V=50 Rser=10m Lser=5n
+C4 OUT1 0 10u V=10 Rser=25 Lser=5n
+R1 IN1 Vg 250
+D2 0 Vg PLZ4V3C
+C2 Vg 0 10u V=10 Rser=25 Lser=5n
+XU1 IN1 Vg OUT1 AO3400
+.model D D
+.model PLZ4V3C D(Is=3e-14 Rs=15 Bv=4.44 Ibv=20m Nbv=1.5)
+.lib fets.lib
+Vin1 IN1 0 5
+I_load1 OUT1 0 PWL(0 650u 5m 650u 5.001m 2.6u 2.005 2.6u 2.00501 650u)
+.tran 0 2.2 0 0.5m
+.end

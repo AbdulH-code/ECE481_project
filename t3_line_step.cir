@@ -1,0 +1,17 @@
+* T3 line step 5V -> 4.75V -> 5.25V -> 5V, at power-down and high-performance load (2 s steps so the light-load case settles)
+C5 OUT1 0 .01u V=50 Rser=0.1 Lser=5n
+C6 IN1 0 1u V=50 Rser=10m Lser=5n
+C4 OUT1 0 10u V=10 Rser=25 Lser=5n
+R1 IN1 Vg 250
+D2 0 Vg PLZ4V3C
+C2 Vg 0 10u V=10 Rser=25 Lser=5n
+XU1 IN1 Vg OUT1 AO3400
+.model D D
+.model PLZ4V3C D(Is=3e-14 Rs=15 Bv=4.44 Ibv=20m Nbv=1.5)
+.lib fets.lib
+.param Iload=650u
+Vin1 IN1 0 PWL(0 5 5m 5 5.01m 4.75 2.005 4.75 2.00501 5.25 4.005 5.25 4.00501 5)
+I_load1 OUT1 0 {Iload}
+.step param Iload list 2.6u 650u
+.tran 0 6 0 1m
+.end

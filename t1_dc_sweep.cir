@@ -1,0 +1,18 @@
+* T1 DC load sweep (2.6 uA power-down to 650 uA high-performance) x line x temperature
+C5 OUT1 0 .01u V=50 Rser=0.1 Lser=5n
+C6 IN1 0 1u V=50 Rser=10m Lser=5n
+C4 OUT1 0 10u V=10 Rser=25 Lser=5n
+R1 IN1 Vg 250
+D2 0 Vg PLZ4V3C
+C2 Vg 0 10u V=10 Rser=25 Lser=5n
+XU1 IN1 Vg OUT1 AO3400
+.model D D
+.model PLZ4V3C D(Is=3e-14 Rs=15 Bv=4.44 Ibv=20m Nbv=1.5)
+.lib fets.lib
+.param Vin=5
+Vin1 IN1 0 {Vin}
+I_load1 OUT1 0 0
+.dc I_load1 2.6u 650u 1u
+.step param Vin list 4.75 5 5.25
+.step temp list -40 27 85
+.end
