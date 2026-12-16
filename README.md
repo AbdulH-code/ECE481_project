@@ -26,7 +26,7 @@ The other files run the same way:
 The load currents come from Table 4 of the LSM6DSV16X datasheet.
 
 ## Remake the CSV files and plots
-Each run saves a `.raw` file in this folder. Ours are included, so this works right away:
+Each run saves a `.raw` file in this folder. **Our `.raw` files are already included in this repo, so this works right away:**
 
     python make_plots.py
 
